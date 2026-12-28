@@ -48,11 +48,8 @@
     .paper { position: fixed; inset: 0; width: 100%; height: 100%; }
 
     .sky { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
-    .cloud { position: absolute; left: 0; top: var(--y); width: var(--w); animation: drift var(--t) linear var(--d) infinite; }
-    @keyframes drift { from { transform: translateX(-280px); } to { transform: translateX(100vw); } }
     .star { position: absolute; width: 27px; animation: twinkle 4s ease-in-out var(--d, 0s) infinite; }
     @keyframes twinkle { 50% { opacity: .15; } }
-    @media (max-width: 640px) { .cloud { width: calc(var(--w) * .6); } }
     #wall { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #fff; animation: fade .35s ease-out; }
     @keyframes fade { from { opacity: 0; } }
 
@@ -125,20 +122,6 @@
     .sub { font-weight: 600; font-size: 17px; margin: 6px 0 16px; }
     .about .row { margin-top: 24px; }
 
-    /* pictures share one blue tint; hover brings back the full color */
-    @media (hover: hover) {
-      .pic, .photo > span { position: relative; isolation: isolate; }
-      .pic img:not(.px), .photo img { filter: grayscale(1); transition: filter .3s; }
-      .pic:has(img:not(.px))::before, .pic:has(img:not(.px))::after, .photo > span::before, .photo > span::after { content: ""; position: absolute; inset: 0; z-index: 1; transition: opacity .3s; pointer-events: none; }
-      .pic:has(img:not(.px))::before, .photo > span::before { background: #e2f2f6; mix-blend-mode: multiply; }
-      .pic:has(img:not(.px))::after, .photo > span::after { background: #2a5f9e; mix-blend-mode: lighten; }
-      .job .pic img:not(.px) { filter: grayscale(1) brightness(1.5) contrast(1.25); }
-      .job .pic::after { background: #234f87 !important; }
-      .photo img { filter: saturate(.7) brightness(1.06); } /* faces keep their natural color */
-      .photo > span::after { display: none; }
-      :is(.file, .job):is(:hover, :focus-visible) .pic img:not(.px), .photo:hover img { filter: none; }
-      :is(.file, .job):is(:hover, :focus-visible) .pic::before, :is(.file, .job):is(:hover, :focus-visible) .pic::after, .photo:hover > span::before, .photo:hover > span::after { opacity: 0; }
-    }
     .photo > span { display: block; border-radius: 3px; overflow: hidden; }
 
     /* projects + experience */
@@ -278,10 +261,6 @@
 </svg>
 
 <div class="sky" aria-hidden="true">
-  <img class="px cloud" src="images/icons/cloud-1.png" alt="" style="--w:256px;--y:15%;--t:150s;--d:-35s" />
-  <img class="px cloud" src="images/icons/cloud-2.png" alt="" style="--w:132px;--y:36%;--t:210s;--d:-150s" />
-  <img class="px cloud" src="images/icons/cloud-1.png" alt="" style="--w:192px;--y:60%;--t:180s;--d:-20s" />
-  <img class="px cloud" src="images/icons/cloud-2.png" alt="" style="--w:176px;--y:80%;--t:165s;--d:-110s" />
   <img class="px star" src="images/icons/star.png" alt="" style="left:22%;top:88%" />
   <img class="px star" src="images/icons/star.png" alt="" style="left:6%;top:56%;--d:-1.4s" />
   <img class="px star" src="images/icons/star.png" alt="" style="left:47%;top:93%;--d:-2.6s" />
