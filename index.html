@@ -20,9 +20,10 @@
     :root {
       color-scheme: light;
       --bg: #b4dce2; --wave: #f6eedd; --wave2: #a3d0d9; --dark: #2a5f9e; --lite: #7fb4dc; --hover: #e6f3f7;
-      --face: #dfddd7; --ink: #26323b; --paper: #fff;
-      --out: inset -1px -1px 0 #6d757b, inset 1px 1px 0 #fff, inset -2px -2px 0 #b1b0ab, inset 2px 2px 0 #f1efea;
-      --in: inset 1px 1px 0 #96999b, inset -1px -1px 0 #fff, inset 2px 2px 0 #c4c3be;
+      --face: #ebebe7; --ink: #26323b; --paper: #fff;
+      --out: 0 0 0 1px #aab4ba, inset 0 1px 0 #fff, 0 1px 2px rgb(38 70 90 / .16);
+      --in: inset 0 0 0 1px #b3bdc3, inset 0 1px 3px rgb(38 70 90 / .16);
+      --lift: 0 0 0 1px #9fabb3, inset 0 1px 0 #fff, 0 14px 34px rgb(38 80 98 / .24);
       --sans: 'Public Sans', Tahoma, Verdana, sans-serif;
       --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='32' viewBox='0 0 12 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23231f20' d='M0 0h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v2H7v1h1v2h1v2H6v-2H5v-2H4v1H3v1H2v1H0z'/%3E%3Cpath fill='%23fff' d='M1 2h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H6v2h1v2h1v1H7v-1H6v-2H5v-1H4v1H3v1H2v1H1z'/%3E%3C/svg%3E");
       --hand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32' viewBox='0 0 14 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23231f20' d='M4 0h2v1h1v4h2v1h2v1h2v1h1v5h-1v2h-1v1H5v-1H4v-2H3v-1H2v-1H1v-1H0V8h2v1h1V1h1z'/%3E%3Cpath fill='%23fff' d='M4 1h2v7h1V6h1v2h1V7h1v2h1V8h1v1h1v4h-1v2H5v-2H4v-1H3v-1H2v-1H1V9h1v1h2z'/%3E%3C/svg%3E");
@@ -36,32 +37,35 @@
     :focus-visible { outline: 2px dotted var(--ink); outline-offset: 2px; }
     .win:focus, .win:focus-visible { outline: none; }
     .px { display: block; image-rendering: pixelated; }
+    .btn, .tabs a, #start, #start-menu, #start-menu a, .dot, .widget, .win, .win-bar, .file, .job, .pic, .photo, .bar, form input, form textarea, .icon span, .load { border-radius: 5px; }
+    .win, .widget, #start-menu { border-radius: 8px; }
+    .win-body { border-radius: 4px; }
+    .btn, .tabs a, #start, #start-menu a, .dot, .file, .job { transition: background .15s, box-shadow .15s; }
     [hidden] { display: none !important; }
 
     /* wallpaper */
     .paper { position: fixed; inset: 0; width: 100%; height: 100%; }
-    .grain { position: fixed; inset: 0; opacity: .06; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .14 0 0 0 0 .12 0 0 0 0 .12 0 0 0 1.4 -.55'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
     /* menu bar */
     @media (min-width: 641px) and (max-height: 640px) { .icon img { width: 48px; height: 48px; } }
     .menu { position: fixed; z-index: 5000; top: 0; left: 0; right: 0; height: 50px; display: flex; align-items: center; gap: 12px; padding: 0 14px 0 8px; background: var(--face); box-shadow: var(--out); font-size: 15px; }
-    .start { position: relative; }
-    #start { display: flex; align-items: center; gap: 4px; height: 38px; padding: 0 12px 0 4px; font-weight: 800; box-shadow: var(--out); }
+    .start { position: relative; flex: none; }
+    #start { flex: none; display: flex; align-items: center; gap: 4px; height: 38px; padding: 0 12px 0 4px; font-weight: 800; box-shadow: var(--out); }
     #start:active, #start[aria-expanded=true] { box-shadow: var(--in); }
-    #start-menu { position: absolute; top: 46px; left: 0; width: 210px; padding: 5px; background: var(--face); box-shadow: var(--out), 5px 5px 0 rgb(38 80 98 / .2); }
+    #start-menu { position: absolute; top: 46px; left: 0; width: 210px; padding: 5px; background: var(--face); box-shadow: var(--lift); }
     #start-menu a { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 4px 12px; text-decoration: none; font-weight: 600; }
     #start-menu a:hover, #start-menu a:focus-visible { background: var(--dark); color: #fff; }
     #start-menu .ext { margin-top: 5px; box-shadow: 0 -2px 0 -1px #fff, 0 -3px 0 -1px #96999b; }
-    .tabs { display: flex; gap: 4px; flex: 1; }
-    .tabs a { text-decoration: none; padding: 5px 14px; box-shadow: var(--out); font-weight: 600; }
-    .tabs a:hover { background: #ebe9e4; }
+    .tabs { display: flex; gap: 5px; flex: none; }
+    .tabs a { flex: none; text-decoration: none; padding: 5px 13px; box-shadow: var(--out); font-weight: 600; }
+    .tabs a:hover { background: #f7f7f4; }
     .tabs a:active, .tabs a[aria-current=true] { box-shadow: var(--in); background: #f7f6f3; }
     .tabs a[aria-current=true] { color: var(--dark); }
-    .now { font-weight: 700; white-space: nowrap; }
-    .clock { flex: 1; text-align: right; white-space: nowrap; }
+    .now { flex: 1; text-align: center; font-weight: 700; white-space: nowrap; }
+    .clock { flex: none; white-space: nowrap; }
 
     /* status widget */
-    .widget { position: fixed; top: 74px; left: 18px; width: 206px; padding: 18px 16px 14px; background: var(--face); box-shadow: var(--out); font-size: 14px; }
+    .widget { position: fixed; top: 74px; left: 18px; width: 184px; padding: 18px 18px 14px; background: var(--face); box-shadow: var(--out); font-size: 14px; }
     .face { display: block; position: relative; width: 96px; margin: 0 auto; }
     .face svg { position: absolute; inset: 0; }
     .face:active { transform: translateY(2px); }
@@ -72,12 +76,6 @@
     input[type=range] { appearance: none; -webkit-appearance: none; width: 100%; height: 6px; background: var(--paper); box-shadow: var(--in); }
     input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 22px; background: var(--face); box-shadow: var(--out); }
     input[type=range]::-moz-range-thumb { width: 12px; height: 22px; background: var(--face); box-shadow: var(--out); border: 0; border-radius: 0; }
-    .deck { margin-top: 10px; padding-top: 10px; border-top: 2px groove #fff; text-align: center; }
-    .deck b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .deck div { display: flex; justify-content: center; gap: 4px; margin-top: 6px; }
-    .deck button { width: 44px; height: 32px; display: grid; place-items: center; box-shadow: var(--out); }
-    .deck button:active { box-shadow: var(--in); }
-    .deck svg { width: 15px; fill: var(--ink); }
 
     /* desktop icons */
     .icons { position: fixed; top: 74px; right: 16px; width: 98px; display: grid; gap: clamp(4px, 1.8vh, 20px); }
@@ -89,7 +87,7 @@
     .icon:active span, .icon.hit span, .icon:focus-visible span { background: var(--dark); color: #fff; }
 
     /* windows */
-    .win { position: fixed; display: none; flex-direction: column; width: 680px; max-width: calc(100vw - 32px); max-height: calc(100vh - 84px); padding: 5px; background: var(--face); box-shadow: var(--out), 5px 5px 0 rgb(38 80 98 / .2); }
+    .win { position: fixed; display: none; flex-direction: column; width: 680px; max-width: calc(100vw - 32px); max-height: calc(100vh - 84px); padding: 5px; background: var(--face); box-shadow: var(--lift); }
     .win.open { display: flex; }
     .win-bar { flex: none; height: 32px; display: flex; align-items: center; gap: 3px; padding: 0 4px 0 10px; background: linear-gradient(90deg, var(--dark) 35%, var(--lite)); color: #fff; touch-action: none; user-select: none; -webkit-user-select: none; }
     .win-bar h2 { flex: 1; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -98,11 +96,11 @@
     .dot:active { box-shadow: var(--in); }
     .win-body { flex: 1; overflow: auto; margin-top: 5px; padding: 24px; background: var(--paper); box-shadow: var(--in); scrollbar-color: #9a9b99 var(--face); }
     .win.max { left: 8px !important; top: 58px !important; width: calc(100vw - 16px) !important; height: calc(100vh - 66px); max-width: none; max-height: none; }
-    .pop { animation: pop .16s steps(5); }
-    @keyframes pop { from { transform: scale(.3); opacity: .5; } }
+    .pop { animation: pop .2s cubic-bezier(.2,.8,.3,1); }
+    @keyframes pop { from { transform: scale(.94); opacity: 0; } }
 
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 6px 20px; background: var(--face); box-shadow: var(--out); font-weight: 600; font-size: 15px; text-decoration: none; }
-    .btn:hover { background: #ebe9e4; }
+    .btn:hover { background: #f7f7f4; }
     .btn:active { box-shadow: var(--in); padding: 8px 19px 4px 21px; }
     .btn:disabled { color: #6b6765; }
     .btn img { margin: -4px 0 -4px -8px; }
@@ -133,8 +131,8 @@
     .desc:empty { display: none; }
     .jobs { display: grid; gap: 14px; }
     .job { display: grid; grid-template-columns: 170px 1fr; }
-    .job .pic { background: #1b242b; height: 96px; }
-    .job .pic img { height: 92px; object-fit: contain; }
+    .job .pic { background: #1b242b; height: 104px; }
+    .job .pic img { height: 100px; object-fit: contain; }
     .job > span:last-child { padding: 8px 16px; align-self: center; }
     .state { padding: 26px 8px; text-align: center; }
     .state .btn { margin-top: 14px; }
@@ -158,24 +156,40 @@
     form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     form label { font-size: 14px; font-weight: 600; display: grid; gap: 4px; align-content: start; cursor: inherit; }
     form .wide { grid-column: 1/-1; }
-    form input, form textarea { font: 16px var(--sans); width: 100%; min-height: 44px; padding: 9px 12px; background: #fff; color: var(--ink); border: 0; border-radius: 0; box-shadow: var(--in); cursor: text; }
+    form input, form textarea { font: 16px var(--sans); width: 100%; min-height: 44px; padding: 9px 12px; background: #fff; color: var(--ink); border: 0; box-shadow: var(--in); cursor: text; }
     #w-contact .win-body { background: var(--face); box-shadow: none; }
     form textarea { height: 116px; resize: vertical; }
     form ::placeholder { color: #6f6a67; }
     form input:focus, form textarea:focus { outline: 2px solid var(--dark); outline-offset: 0; }
     #c-status { min-height: 1.6em; margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--dark); }
 
+    /* paint */
+    #w-paint { width: 740px; }
+    .paint { display: grid; grid-template-columns: 84px 1fr; gap: 10px; padding: 10px 6px 6px; overflow: auto; }
+    .toolbox { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; align-content: start; }
+    .toolbox button { height: 40px; display: grid; place-items: center; border-radius: 5px; background: var(--face); box-shadow: var(--out); }
+    .toolbox button:hover { background: #f7f7f4; }
+    .toolbox button[aria-pressed=true] { box-shadow: var(--in); background: #cfe6ee; }
+    #canvas { display: block; width: 100%; height: auto; background: #fff; border-radius: 4px; box-shadow: 0 0 0 1px #aab4ba; touch-action: none; cursor: crosshair; }
+    .paints { grid-column: 1/-1; display: grid; grid-template-columns: repeat(14, 1fr); gap: 5px; }
+    .paints button { height: 30px; border-radius: 5px; box-shadow: inset 0 0 0 1px rgb(38 50 59 / .3); }
+    .paints button[aria-pressed=true] { box-shadow: 0 0 0 2px var(--face), 0 0 0 4px var(--dark); }
+    .paint-row { grid-column: 1/-1; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+    .paint-row input { max-width: 180px; margin-right: auto; }
+
     /* mouse effects */
     #ghost { position: fixed; z-index: 9000; top: 0; left: 0; width: 30px; pointer-events: none; opacity: 0; }
     #ghost svg { display: block; width: 100%; }
-    .burst { position: fixed; z-index: 8999; width: 44px; height: 44px; margin: -22px 0 0 -22px; pointer-events: none; animation: burst .28s steps(4) both; }
+    .burst { position: fixed; z-index: 8999; width: 44px; height: 44px; margin: -22px 0 0 -22px; pointer-events: none; animation: burst .3s ease-out both; }
     .burst path { stroke: var(--ink); stroke-width: 7; }
     .burst path + path { stroke: #fff; stroke-width: 3; }
     @keyframes burst { from { transform: scale(.4); } to { transform: scale(1.15); opacity: 0; } }
 
     @media (max-width: 1080px) { .widget { display: none; } }
-    @media (max-width: 1000px) { .clock { display: none; } }
-    @media (min-width: 641px) and (max-width: 900px) { .now { display: none; } .win { max-width: calc(100vw - 142px); } .about { grid-template-columns: 1fr 160px; } }
+    @media (max-width: 1140px) { .clock { display: none; } }
+    @media (min-width: 641px) and (max-width: 960px) { .now { display: none; } }
+    @media (min-width: 641px) and (max-width: 780px) { .menu { gap: 8px; } .tabs a { padding: 5px 9px; font-size: 14px; } }
+    @media (min-width: 641px) and (max-width: 900px) { .win { max-width: calc(100vw - 142px); } .about { grid-template-columns: 1fr 160px; } }
 
     /* phones: the same windows, stacked in one scrolling page */
     @media (max-width: 640px) {
@@ -184,6 +198,8 @@
       body { overflow: visible; overflow-x: clip; }
       .menu { height: 84px; flex-direction: column; gap: 4px; padding: 6px; justify-content: center; }
       .tabs { width: 100%; flex: none; gap: 2px; order: 2; }
+      .now { flex: none; }
+      .tabs .wide-only { display: none; }
       .tabs a { flex: 1 0 auto; text-align: center; padding: 8px 4px; font-size: 13px; }
       .start, .clock, .icons, .dot.big, .win:not(.over) .dot { display: none; }
       main { position: relative; padding: 98px 14px 32px; display: grid; gap: 24px; }
@@ -192,6 +208,10 @@
       .win-body { padding: 18px 16px; }
       .about { grid-template-columns: 1fr; padding: 22px 18px; } .photo { grid-row: 1; } .photo img { aspect-ratio: 5/4; object-position: 50% 45%; }
       form { grid-template-columns: 1fr; }
+      .paint { grid-template-columns: 1fr; }
+      .toolbox { grid-template-columns: repeat(8, 1fr); }
+      .paints { grid-template-columns: repeat(7, 1fr); } .paints button { height: 36px; }
+      .paint-row { flex-wrap: wrap; } .paint-row input { max-width: none; flex: 1; } .paint-row .btn { flex: 1 0 28%; }
       .job { grid-template-columns: 1fr; }
       .dot { width: 40px; height: 28px; }
       .win.over { z-index: 4000 !important; left: 10px !important; top: 92px !important; width: calc(100vw - 20px) !important; max-width: none; max-height: calc(100dvh - 102px); }
@@ -202,14 +222,13 @@
 </head>
 <body>
 
-<svg class="paper" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+<svg class="paper" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <rect width="1440" height="900" fill="var(--bg)"/>
   <path fill="var(--wave)" d="M330 0C420 150 560 170 760 180C1010 192 1080 330 1250 420C1330 462 1400 470 1440 472V150C1370 130 1310 70 1290 0Z"/>
   <path fill="var(--wave)" d="M0 270C150 290 330 300 470 380C690 505 850 520 1010 640C1130 730 1190 830 1230 900H890C800 800 700 730 520 690C330 648 130 640 0 560Z"/>
   <path fill="var(--wave2)" d="M0 690C190 715 330 770 430 900H0Z"/>
   <path fill="var(--wave2)" d="M1440 610C1360 600 1290 640 1270 720C1255 790 1300 860 1340 900H1440Z"/>
 </svg>
-<div class="grain" aria-hidden="true"></div>
 
 <header class="menu">
   <div class="start">
@@ -220,6 +239,7 @@
       <a href="#experience" data-open="experience"><img class="px" src="images/icons/experience.png" width="32" height="32" alt="">experience</a>
       <a href="#contact" data-open="contact"><img class="px" src="images/icons/contact.png" width="32" height="32" alt="">contact</a>
       <a href="#resume" data-open="resume"><img class="px" src="images/icons/resume.png" width="32" height="32" alt="">resume</a>
+      <a href="#paint" data-open="paint"><img class="px" src="images/icons/paint.png" width="32" height="32" alt="">paint</a>
       <a class="ext" href="https://www.linkedin.com/in/vanessa-ching-557796240" target="_blank" rel="noopener" data-link="linkedin">linkedin</a>
       <a href="https://github.com/vanessaching" target="_blank" rel="noopener" data-link="github">github</a>
     </div>
@@ -230,6 +250,7 @@
     <a href="#experience" data-open="experience">experience</a>
     <a href="#contact" data-open="contact">contact</a>
     <a href="#resume" data-open="resume">resume</a>
+    <a class="wide-only" href="#paint" data-open="paint">paint</a>
   </nav>
   <span class="now">welcome to my website!</span>
   <time class="clock" id="date"></time>
@@ -242,14 +263,6 @@
   </button>
   <p class="time" id="time"></p>
   <label class="meter">vol <input type="range" id="vol" min="0" max="100" value="50" aria-label="click volume" /></label>
-  <div class="meter">clicks <span class="bar"><i id="m-clicks"></i></span></div>
-  <div class="deck">now showing <b id="deck-name">about</b>
-    <div>
-      <button id="prev" aria-label="previous window"><svg viewBox="0 0 16 16"><path d="M2 2h3v12H2zM14 2v12L5 8z"/></svg></button>
-      <button id="shuffle" aria-label="open a random project"><svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></button>
-      <button id="next" aria-label="next window"><svg viewBox="0 0 16 16"><path d="M11 2h3v12h-3zM2 2l9 6-9 6z"/></svg></button>
-    </div>
-  </div>
 </aside>
 
 <nav class="icons" aria-label="desktop">
@@ -258,6 +271,7 @@
   <a class="icon" href="#experience" data-icon="experience"><img class="px" src="images/icons/experience.png" width="64" height="64" alt=""><span>experience</span></a>
   <a class="icon" href="#contact" data-icon="contact"><img class="px" src="images/icons/contact.png" width="64" height="64" alt=""><span>contact</span></a>
   <a class="icon" href="#resume" data-icon="resume"><img class="px" src="images/icons/resume.png" width="64" height="64" alt=""><span>resume</span></a>
+  <a class="icon" href="#paint" data-icon="paint"><img class="px" src="images/icons/paint.png" width="64" height="64" alt=""><span>paint</span></a>
 </nav>
 
 <main>
@@ -295,6 +309,27 @@
         <label class="wide">message <textarea id="c-message" placeholder="say something!"></textarea></label>
         <div class="wide"><button class="btn" id="c-send">send it</button> <p id="c-status" role="status"></p></div>
       </form>
+    </div>
+  </section>
+
+  <section class="win" id="w-paint" data-title="untitled - paint" tabindex="-1">
+    <div class="paint">
+      <div class="toolbox" role="group" aria-label="tools">
+        <button data-tool="pencil" aria-label="pencil" title="pencil"><img class="px" src="images/icons/tool-pencil.png" width="20" height="20" alt="" /></button>
+        <button data-tool="brush" aria-label="brush" title="brush"><img class="px" src="images/icons/tool-brush.png" width="20" height="20" alt="" /></button>
+        <button data-tool="spray" aria-label="spray" title="spray"><img class="px" src="images/icons/tool-spray.png" width="20" height="20" alt="" /></button>
+        <button data-tool="eraser" aria-label="eraser" title="eraser"><img class="px" src="images/icons/tool-eraser.png" width="20" height="20" alt="" /></button>
+        <button data-tool="fill" aria-label="fill" title="fill"><img class="px" src="images/icons/tool-fill.png" width="20" height="20" alt="" /></button>
+        <button data-tool="line" aria-label="line" title="line"><img class="px" src="images/icons/tool-line.png" width="20" height="20" alt="" /></button>
+        <button data-tool="box" aria-label="box" title="box"><img class="px" src="images/icons/tool-box.png" width="20" height="20" alt="" /></button>
+        <button data-tool="circle" aria-label="circle" title="circle"><img class="px" src="images/icons/tool-circle.png" width="20" height="20" alt="" /></button>
+      </div>
+      <canvas id="canvas" width="1200" height="750" aria-label="drawing area"></canvas>
+      <div class="paints" id="paints" role="group" aria-label="colors"></div>
+      <div class="paint-row">
+        <label for="p-size">size</label><input type="range" id="p-size" min="2" max="60" value="8" />
+        <button class="btn" id="p-undo">undo</button><button class="btn" id="p-clear">clear</button><button class="btn" id="p-save">save</button>
+      </div>
     </div>
   </section>
 
@@ -358,9 +393,17 @@
     projects = rows;
     $('project-grid').innerHTML = rows.map((p, i) => `<button class="file" data-project="${i}">${pic(p.image, 'projects')}<span><span class="meta">${esc(p.year)}</span><span class="name">${esc(p.title)}</span><span class="desc">${esc(p.description)}</span></span></button>`).join('');
   });
+  // one-line summaries for the cards; a short description typed in the dashboard wins over these
+  const SUMMARIES = {
+    'georgia tech research institute (gtri)': 'built simulated worlds and vehicle tracking to test how well ai vision sees.',
+    'sports analytics research group': 'building a voice-powered ai scorekeeper for live baseball games.',
+    'social cognitive ai lab': 'made virtual cities where ai agents learn to find their way around.',
+    'frenalytics': 'built the backend of an ai reading assistant used by 1,500+ students.'
+  };
+  const summary = e => e.description || SUMMARIES[(e.company || '').trim().toLowerCase()] || '';
   const loadExperience = () => fill('experience', 'experience', rows => {
     jobs = rows;
-    $('experience-grid').innerHTML = rows.map((e, i) => `<button class="job" data-job="${i}">${pic(e.image, 'experience')}<span><span class="meta">${esc(e.timeline)}</span><span class="name">${esc(e.role)}</span><span class="desc"><b>${esc(e.company)}</b></span><span class="desc">${esc(e.description)}</span></span></button>`).join('');
+    $('experience-grid').innerHTML = rows.map((e, i) => `<button class="job" data-job="${i}">${pic(e.image, 'experience')}<span><span class="meta">${esc(e.timeline)}</span><span class="name">${esc(e.role)}</span><span class="desc"><b>${esc(e.company)}</b></span><span class="desc">${esc(summary(e))}</span></span></button>`).join('');
   });
   async function loadSiteContent() {
     try {
@@ -375,7 +418,7 @@
   }
 
   /* ── mouse click: sound, burst, ghost cursor ── */
-  let audio, clicks = 0;
+  let audio;
   const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
   const vol = $('vol');
   const setVol = () => { store.set('vol', vol.value); };
@@ -401,7 +444,6 @@
   }
   addEventListener('pointerdown', e => {
     clickSound(); burst(e.clientX, e.clientY);
-    $('m-clicks').style.width = Math.min(++clicks * 5, 100) + '%';
   }, true);
 
   // a second little cursor runs from the tab to the matching desktop icon and double-clicks it
@@ -425,7 +467,7 @@
   }
 
   /* ── windows ── */
-  const names = ['about', 'projects', 'experience', 'contact', 'resume'];
+  const names = ['about', 'projects', 'experience', 'contact', 'resume', 'paint'];
   const wins = all('.win');
   let z = 10;
   const isOpen = w => w.classList.contains('open');
@@ -464,7 +506,6 @@
   function status() {
     const t = phone.matches ? null : topWin(), n = t && nameOf(t);
     if (!phone.matches) all('.tabs a').forEach(a => a.setAttribute('aria-current', a.dataset.open === n));
-    $('deck-name').textContent = t ? t.querySelector('h2').textContent : 'desktop';
   }
   function raise(w) { if (w !== topWin() || !w.style.zIndex) w.style.zIndex = ++z; status(); }
   function openWin(name, quiet) {
@@ -540,10 +581,6 @@
   addEventListener('click', e => { if (!e.target.closest('#start')) setStart(false); });
 
   /* ── widget ── */
-  const step = by => { const t = topWin(), i = t ? names.indexOf(nameOf(t)) : -1; openWin(names[(Math.max(i, by < 0 ? 0 : -1) + by + names.length) % names.length]); };
-  $('prev').onclick = () => step(-1);
-  $('next').onclick = () => step(1);
-  $('shuffle').onclick = () => projects.length ? openProject(projects[Math.floor(Math.random() * projects.length)]) : openWin('projects');
   addEventListener('pointermove', e => {
     const r = $('face').getBoundingClientRect(), a = Math.atan2(e.clientY - r.top - 36, e.clientX - r.left - 45);
     $('eyes').setAttribute('transform', `translate(${Math.round(Math.cos(a) * 2)} ${Math.round(Math.sin(a))})`);
@@ -555,6 +592,65 @@
     $('date').textContent = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).replace(',', '') + '  ' + t;
   }
   clock(); setInterval(clock, 5000);
+
+  /* ── paint ── */
+  {
+    const cv = $('canvas'), g = cv.getContext('2d', { willReadFrequently: true }), undo = [];
+    const colors = ['#26323b', '#8d979d', '#a8433f', '#e58a8a', '#f2a65a', '#f6d655', '#6fae6f', '#b5dba0', '#2a5f9e', '#8fd3e8', '#7c63b8', '#f2a0b5', '#8a5a33', '#ffffff'];
+    let tool = 'pencil', color = colors[0], from = null, last = null, base = null;
+    g.lineCap = g.lineJoin = 'round';
+    g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);
+    const snap = () => g.getImageData(0, 0, cv.width, cv.height);
+    const remember = () => { undo.push(snap()); if (undo.length > 12) undo.shift(); };
+    const press = (q, on) => all(q).forEach(b => b.setAttribute('aria-pressed', b === on));
+    $('paints').innerHTML = colors.map(c => `<button style="background:${c}" aria-label="color ${c}"></button>`).join('');
+    all('#paints button').forEach((b, i) => b.onclick = () => { color = colors[i]; press('#paints button', b); });
+    all('[data-tool]').forEach(b => b.onclick = () => { tool = b.dataset.tool; press('[data-tool]', b); });
+    press('#paints button', $('paints').firstChild); press('[data-tool]', document.querySelector('[data-tool]'));
+    const at = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height }; };
+
+    function bucket(p) {
+      const img = snap(), d = new Uint32Array(img.data.buffer), w = cv.width, start = Math.floor(p.y) * w + Math.floor(p.x);
+      const px = document.createElement('canvas').getContext('2d'); px.fillStyle = color; px.fillRect(0, 0, 1, 1);
+      const want = new Uint32Array(px.getImageData(0, 0, 1, 1).data.buffer)[0], old = d[start], o = [old & 255, old >> 8 & 255, old >> 16 & 255];
+      if (want === old) return;
+      // close shades count as the same color, so soft line edges leave no halo
+      const same = v => Math.abs((v & 255) - o[0]) + Math.abs((v >> 8 & 255) - o[1]) + Math.abs((v >> 16 & 255) - o[2]) < 90;
+      const seen = new Uint8Array(d.length), stack = [start]; seen[start] = 1;
+      while (stack.length) {
+        const i = stack.pop(), x = i % w; d[i] = want;
+        for (const n of [x ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w]) if (n >= 0 && n < d.length && !seen[n] && same(d[n])) { seen[n] = 1; stack.push(n); }
+      }
+      g.putImageData(img, 0, 0);
+    }
+    function mark(p) {
+      const size = +$('p-size').value;
+      g.strokeStyle = g.fillStyle = tool === 'eraser' ? '#fff' : color;
+      g.lineWidth = tool === 'eraser' || tool === 'brush' ? size * 2.5 : size;
+      if (tool === 'spray') {
+        for (let i = 0; i < 24; i++) { const a = Math.random() * 7, d = Math.random() * size * 3; g.fillRect(p.x + Math.cos(a) * d, p.y + Math.sin(a) * d, 2.5, 2.5); }
+      } else if (['line', 'box', 'circle'].includes(tool)) {
+        g.putImageData(base, 0, 0); g.beginPath();
+        if (tool === 'line') { g.moveTo(from.x, from.y); g.lineTo(p.x, p.y); }
+        else if (tool === 'box') g.rect(from.x, from.y, p.x - from.x, p.y - from.y);
+        else g.ellipse((from.x + p.x) / 2, (from.y + p.y) / 2, Math.abs(p.x - from.x) / 2, Math.abs(p.y - from.y) / 2, 0, 0, 7);
+        g.stroke();
+      } else { g.beginPath(); g.moveTo(last.x, last.y); g.lineTo(p.x, p.y); g.stroke(); }
+      last = p;
+    }
+    cv.onpointerdown = e => {
+      if (e.button) return;
+      remember(); base = undo.at(-1); from = last = at(e);
+      if (tool === 'fill') { bucket(from); from = null; return; }
+      cv.setPointerCapture(e.pointerId); mark(from);
+    };
+    cv.onpointermove = e => { if (!from) return; const all = e.getCoalescedEvents?.() ?? []; (all.length ? all : [e]).forEach(m => mark(at(m))); };
+    cv.onpointerup = cv.onpointercancel = () => from = null;
+    $('p-undo').onclick = () => { if (undo.length) g.putImageData(undo.pop(), 0, 0); };
+    $('p-clear').onclick = () => { remember(); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); };
+    $('p-save').onclick = () => { const a = document.createElement('a'); a.download = 'my-doodle.png'; a.href = cv.toDataURL(); a.click(); };
+    addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'z' && topWin()?.id === 'w-paint') { e.preventDefault(); $('p-undo').click(); } });
+  }
 
   /* ── contact ── */
   $('contact-form').onsubmit = async e => {
