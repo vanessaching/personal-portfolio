@@ -360,8 +360,8 @@
     </div>
   </section>
 
-  <section class="win over" id="w-resume" data-title="resume" tabindex="-1">
-    <div class="tools"><span>vanessa ching, resume</span><button class="btn" id="zoom">zoom in</button><a class="btn" href="resume.pdf" download="vanessa-ching-resume.pdf" data-link="resume">download</a></div>
+  <section class="win over zoomed" id="w-resume" data-title="resume" tabindex="-1">
+    <div class="tools"><span>vanessa ching, resume</span><button class="btn" id="zoom">fit page</button><a class="btn" href="resume.pdf" download="vanessa-ching-resume.pdf" data-link="resume">download</a></div>
     <div class="win-body"><div id="pages"></div><div class="state" id="resume-state"><img class="px glass" src="images/icons/hourglass.png" alt="">loading...<div class="bar load"><i></i></div></div></div>
   </section>
 
@@ -596,7 +596,7 @@
       .catch(() => { resumeReady = null; state.textContent = "couldn't show the resume here. the download button still works."; });
   }
 
-  // the whole page fits the window first; zoom in makes it wide enough to read comfortably
+  // opens zoomed in and readable; "fit page" shows the whole page at once
   $('zoom').onclick = () => {
     const w = $('w-resume'), on = w.classList.toggle('zoomed');
     $('zoom').textContent = on ? 'fit page' : 'zoom in';
