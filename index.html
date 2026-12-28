@@ -46,6 +46,9 @@
     /* wallpaper */
     .paper { position: fixed; inset: 0; width: 100%; height: 100%; }
 
+    #wall { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #fff; animation: fade .35s ease-out; }
+    @keyframes fade { from { opacity: 0; } }
+
     /* menu bar */
     @media (min-width: 641px) and (max-height: 640px) { .icon img { width: 48px; height: 48px; } }
     .menu { position: fixed; z-index: 5000; top: 0; left: 0; right: 0; height: 50px; display: flex; align-items: center; gap: 12px; padding: 0 14px 0 8px; background: var(--face); box-shadow: var(--out); font-size: 15px; }
@@ -53,8 +56,8 @@
     #start { flex: none; display: flex; align-items: center; gap: 4px; height: 38px; padding: 0 12px 0 4px; font-weight: 800; box-shadow: var(--out); }
     #start:active, #start[aria-expanded=true] { box-shadow: var(--in); }
     #start-menu { position: absolute; top: 46px; left: 0; width: 210px; padding: 5px; background: var(--face); box-shadow: var(--lift); }
-    #start-menu a { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 4px 12px; text-decoration: none; font-weight: 600; }
-    #start-menu a:hover, #start-menu a:focus-visible { background: var(--dark); color: #fff; }
+    #start-menu a, #start-menu button { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 4px 12px; text-decoration: none; font-weight: 600; }
+    #start-menu a:hover, #start-menu a:focus-visible, #start-menu button:hover, #start-menu button:focus-visible { background: var(--dark); color: #fff; }
     #start-menu .ext { margin-top: 5px; box-shadow: 0 -2px 0 -1px #fff, 0 -3px 0 -1px #96999b; }
     .tabs { display: flex; gap: 5px; flex: none; }
     .tabs a { flex: none; text-decoration: none; padding: 5px 13px; box-shadow: var(--out); font-weight: 600; }
@@ -175,6 +178,7 @@
     .paints button { height: 30px; border-radius: 5px; box-shadow: inset 0 0 0 1px rgb(38 50 59 / .3); }
     .paints button[aria-pressed=true] { box-shadow: 0 0 0 2px var(--face), 0 0 0 4px var(--dark); }
     .paint-row { grid-column: 1/-1; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+    .wall-row { justify-content: flex-end; }
     .paint-row input { max-width: 180px; margin-right: auto; }
 
     /* mouse effects */
@@ -230,6 +234,8 @@
   <path fill="var(--wave2)" d="M1440 610C1360 600 1290 640 1270 720C1255 790 1300 860 1340 900H1440Z"/>
 </svg>
 
+<img id="wall" alt="" hidden />
+
 <header class="menu">
   <div class="start">
     <button id="start" aria-expanded="false" aria-controls="start-menu"><img class="px" src="images/icons/start.png" width="32" height="32" alt="" />start</button>
@@ -242,6 +248,7 @@
       <a href="#paint" data-open="paint"><img class="px" src="images/icons/paint.png" width="32" height="32" alt="">paint</a>
       <a class="ext" href="https://www.linkedin.com/in/vanessa-ching-557796240" target="_blank" rel="noopener" data-link="linkedin">linkedin</a>
       <a href="https://github.com/vanessaching" target="_blank" rel="noopener" data-link="github">github</a>
+      <button data-reset-wall hidden>reset wallpaper</button>
     </div>
   </div>
   <nav class="tabs" aria-label="sections">
@@ -329,6 +336,9 @@
       <div class="paint-row">
         <label for="p-size">size</label><input type="range" id="p-size" min="2" max="60" value="8" />
         <button class="btn" id="p-undo">undo</button><button class="btn" id="p-clear">clear</button><button class="btn" id="p-save">save</button>
+      </div>
+      <div class="paint-row wall-row">
+        <button class="btn" id="p-wall">set as wallpaper</button><button class="btn" data-reset-wall hidden>reset wallpaper</button>
       </div>
     </div>
   </section>
@@ -649,6 +659,17 @@
     $('p-undo').onclick = () => { if (undo.length) g.putImageData(undo.pop(), 0, 0); };
     $('p-clear').onclick = () => { remember(); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); };
     $('p-save').onclick = () => { const a = document.createElement('a'); a.download = 'my-doodle.png'; a.href = cv.toDataURL(); a.click(); };
+    // a doodle can be the desktop background; it is remembered in this visitor's browser only
+    const setWall = src => {
+      $('wall').hidden = !src;
+      if (src) $('wall').src = src; else $('wall').removeAttribute('src');
+      all('[data-reset-wall]').forEach(b => b.hidden = !src);
+      store.set('wall', src);
+    };
+    $('p-wall').onclick = () => setWall(cv.toDataURL());
+    all('[data-reset-wall]').forEach(b => b.onclick = () => setWall(''));
+    const saved = store.get('wall');
+    if (saved?.startsWith('data:image/png')) setWall(saved);
     addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'z' && topWin()?.id === 'w-paint') { e.preventDefault(); $('p-undo').click(); } });
   }
 
