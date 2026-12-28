@@ -65,7 +65,7 @@
     .tabs a:hover { background: #f7f7f4; }
     .tabs a:active, .tabs a[aria-current=true] { box-shadow: var(--in); background: #f7f6f3; }
     .tabs a[aria-current=true] { color: var(--dark); }
-    .now { flex: 1; text-align: center; font: 400 22px/1 var(--title); white-space: nowrap; }
+    .now { flex: 1; text-align: center; font: 600 16px/1 var(--sans); white-space: nowrap; }
     .clock { flex: none; white-space: nowrap; }
 
     .bar { display: block; height: 18px; padding: 3px; background: var(--paper); box-shadow: var(--in); overflow: hidden; }
@@ -114,7 +114,7 @@
     .about p { font-size: clamp(16px, 1.35vw, 19px); }
     .photo { align-self: start; padding: 7px; background: var(--face); box-shadow: var(--out); }
     .photo img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: 78% 50%; }
-    h1 { font: 400 clamp(48px, 6.4vw, 88px)/.95 var(--title); color: var(--dark); }
+    h1 { font: 700 clamp(32px, 3.2vw, 44px)/1.1 var(--sans); letter-spacing: -.02em; color: var(--dark); }
     .about .sub { font-weight: 600; font-size: clamp(17px, 1.5vw, 21px); margin: 6px 0 16px; }
     .about .row { margin-top: 24px; }
 
@@ -146,13 +146,17 @@
     .load i { width: 100%; animation: load 1.2s steps(12) infinite; }
     @keyframes load { from { width: 0; } }
     #w-readme { width: 820px; }
-    #r-title { font: 400 36px/1 var(--title); margin: 2px 0 14px; }
+    #r-title { font: 700 28px/1.15 var(--sans); letter-spacing: -.01em; margin: 2px 0 14px; }
     #r-desc { font-size: 18px; line-height: 1.65; white-space: pre-line; margin-bottom: 24px; }
 
     /* resume */
-    #w-resume { width: 1000px; height: calc(100vh - 84px); }
-    .tools { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 4px 3px 8px; font-weight: 600; }
-    #w-resume .win-body { background: #c9dfe4; padding: 16px; }
+    #w-resume { --page: calc((100vh - 168px) * .772); width: max(400px, calc(var(--page) + 42px)); height: calc(100vh - 66px); max-height: none; }
+    #w-resume.zoomed { width: 1000px; }
+    #w-resume:not(.zoomed) #pages > * { width: min(100%, var(--page)); margin: 0 auto; }
+    .tools { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 2px 1px 8px; font-weight: 600; }
+    .tools span { margin-right: auto; }
+    .tools .btn { min-height: 34px; padding: 3px 14px; }
+    #w-resume .win-body { background: #c9dfe4; padding: 8px; }
     #pages { display: grid; gap: 16px; }
     #pages > * { display: block; width: 100%; height: auto; background: #fff; box-shadow: 3px 3px 0 rgb(0 0 0 / .3); }
     #resume-state { background: var(--face); box-shadow: var(--out); }
@@ -218,7 +222,7 @@
       .now { flex: none; }
       .tabs .wide-only { display: none; }
       .tabs a { flex: 1 0 auto; text-align: center; padding: 8px 4px; font-size: 13px; }
-      .start, #sound, .clock, .icons, .dot.big, .win:not(.over) .dot { display: none; }
+      .start, #sound, #zoom, .clock, .icons, .dot.big, .win:not(.over) .dot { display: none; }
       main { position: relative; padding: 98px 14px 32px; display: grid; gap: 24px; }
       .win:not(.over) { position: static; display: flex; width: 100% !important; max-width: none; max-height: none; }
       .win-bar { touch-action: auto; }
@@ -357,7 +361,7 @@
   </section>
 
   <section class="win over" id="w-resume" data-title="resume" tabindex="-1">
-    <div class="tools"><span>vanessa ching, resume</span><a class="btn" href="resume.pdf" download="vanessa-ching-resume.pdf" data-link="resume">download</a></div>
+    <div class="tools"><span>vanessa ching, resume</span><button class="btn" id="zoom">zoom in</button><a class="btn" href="resume.pdf" download="vanessa-ching-resume.pdf" data-link="resume">download</a></div>
     <div class="win-body"><div id="pages"></div><div class="state" id="resume-state"><img class="px glass" src="images/icons/hourglass.png" alt="">loading...<div class="bar load"><i></i></div></div></div>
   </section>
 
@@ -591,6 +595,14 @@
     resumeReady ??= drawResume().then(pages => { $('pages').replaceChildren(...pages); state.hidden = true; })
       .catch(() => { resumeReady = null; state.textContent = "couldn't show the resume here. the download button still works."; });
   }
+
+  // the whole page fits the window first; zoom in makes it wide enough to read comfortably
+  $('zoom').onclick = () => {
+    const w = $('w-resume'), on = w.classList.toggle('zoomed');
+    $('zoom').textContent = on ? 'fit page' : 'zoom in';
+    if (!w.classList.contains('max')) home(w);
+    w.querySelector('.win-body').scrollTop = 0;
+  };
 
   const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const openProject = p => readme(p.title, p.year, p.long_description || p.description, p.repo_url, slug(p.title) + '.txt', 'projects');
